@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.19.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "da-scenarios"
+version = "0.1.0"
+description = "Test scenarios for Declarative Automation for Jobs, for the dogfood environment"
+requires-python = ">=3.10"
+dependencies = [
+    # NOTE: until the DA-for-jobs feature ships in a PyPI release, this project
+    # must run against a from-source dagster (e.g. the internal repo's
+    # workspace venv). See README.md.
+    "dagster",
+]
+
+[project.optional-dependencies]
+tests = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["da_scenarios"]

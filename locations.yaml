@@ -1,0 +1,17 @@
+# Code location definitions for `dagster-cloud workspace sync -w locations.yaml`.
+# Paths are absolute because the local agent (ProcessUserCodeLauncher) loads
+# them straight off this machine. executable_path pins the code server to this
+# project's venv so the agent's shell PATH doesn't matter.
+locations:
+  da_scenarios:
+    python_file: /Users/catherine/src/dagster-repos/me/da-scenarios/da_scenarios/definitions.py
+    working_directory: /Users/catherine/src/dagster-repos/me/da-scenarios
+    executable_path: /Users/catherine/src/dagster-repos/me/da-scenarios/.venv/bin/python
+
+  # Uncomment to verify the bare-condition guardrail: this location must show
+  # a LOAD ERROR ("Failed to resolve asset job bare_condition_demo_job",
+  # caused by the wrap-with-job_root_assets_match message), not load cleanly.
+  # da_scenarios_guardrail:
+  #   python_file: /Users/catherine/src/dagster-repos/me/da-scenarios/da_scenarios/guardrail.py
+  #   working_directory: /Users/catherine/src/dagster-repos/me/da-scenarios
+  #   executable_path: /Users/catherine/src/dagster-repos/me/da-scenarios/.venv/bin/python
